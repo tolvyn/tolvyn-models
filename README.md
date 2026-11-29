@@ -11,8 +11,13 @@ Maintained by [TOLVYN](https://tolvyn.io) — the control and evidence layer for
 
 ## What this is
 
-A community-maintained, automatically-verified pricing database for AI models.
-Every entry is cross-referenced against provider pricing pages daily.
+TOLVYN's model price catalogue, published as open data. Once a day a job copies the prices TOLVYN's
+catalogue records, from its public models list, into this repository. That job copies; it does not check a price
+against the provider's page.
+
+Each price was set in TOLVYN's catalogue by a TOLVYN operator, from a provider's pricing page or from a public
+community price file. This data does not yet say which, for each price. Check the provider's own page before relying
+on a price.
 
 ## Why open source?
 
@@ -27,11 +32,6 @@ index.json                        — all models in one file for easy consumptio
 ```
 
 ## Usage
-
-### Install via npm (coming soon)
-```bash
-npm install @tolvyn/models
-```
 
 ### Direct JSON
 ```bash
@@ -62,43 +62,33 @@ console.log(gpt4o.pricing.input_per_mtok) // 2.50
     "currency": "USD",
     "unit": "per_million_tokens"
   },
-  "pricing_updated_at": "2026-05-15",
-  "pricing_source": "https://openai.com/api/pricing",
+  "pricing_updated_at": "2026-06-12",
+  "pricing_effective_source": "row_created",
+  "pricing_source": "",
   "deprecated": false,
-  "tolvyn_verified": true,
-  "last_synced": "2026-05-15T03:00:00Z"
+  "last_synced": "2026-11-29T04:00:00Z"
 }
 ```
 
-## Current models (18)
+- `pricing.*_per_mtok`: USD per million tokens, as TOLVYN's catalogue records it. `null` where TOLVYN has no price
+  for that rate; a missing price is never written as `0`.
+- `pricing_updated_at`: the date TOLVYN's catalogue last changed this model's price, or added the model;
+  `pricing_effective_source` says which (`operator_update`, `pricing_change`, `row_created`, or `unknown`, with no
+  date). It is not the date the price was checked against the provider.
+- `pricing_source`: a label where the catalogue has one; usually empty.
+- `last_synced`: when this file was last written.
+- There is no verified flag. Nothing here records when a price was last checked against its provider's page, so no
+  record claims it was.
 
-| Provider   | Model                | Input $/MTok | Output $/MTok | Context    |
-|------------|----------------------|-------------:|--------------:|------------|
-| OpenAI     | gpt-4o               | 2.50         | 10.00         | 128k       |
-| OpenAI     | gpt-4o-mini          | 0.15         | 0.60          | 128k       |
-| OpenAI     | o1                   | 15.00        | 60.00         | 200k       |
-| OpenAI     | o1-mini              | 3.00         | 12.00         | 128k       |
-| OpenAI     | o3                   | 10.00        | 40.00         | 200k       |
-| OpenAI     | o3-mini              | 1.10         | 4.40          | 200k       |
-| OpenAI     | gpt-4-turbo          | 10.00        | 30.00         | 128k       |
-| OpenAI     | gpt-3.5-turbo        | 0.50         | 1.50          | 16k        |
-| Anthropic  | claude-opus-4-6      | 5.00         | 25.00         | 200k       |
-| Anthropic  | claude-sonnet-4-6    | 3.00         | 15.00         | 200k       |
-| Anthropic  | claude-haiku-4-5     | 0.80         | 4.00          | 200k       |
-| Anthropic  | claude-3-5-sonnet    | 3.00         | 15.00         | 200k       |
-| Anthropic  | claude-3-opus        | 15.00        | 75.00         | 200k       |
-| Google     | gemini-2.5-pro       | 1.25         | 10.00         | 1M         |
-| Google     | gemini-2.5-flash     | 0.15         | 0.60          | 1M         |
-| Google     | gemini-2.0-flash     | 0.10         | 0.40          | 1M         |
-| Google     | gemini-1.5-pro       | 1.25         | 5.00          | 2M         |
-| Google     | gemini-1.5-flash     | 0.075        | 0.30          | 1M         |
+## Current models
 
-## Data accuracy
+`index.json` is the list: the badge above counts it. This README carries no prices, so it cannot fall behind.
 
-- Prices are verified against official provider documentation daily
-- Changes are reviewed by the TOLVYN team before merging
-- Pricing source URL included for every model
-- Last sync timestamp on every record
+## How current it is
+
+- The job runs once a day and writes `last_synced` on every record and `generated_at` on `index.json`.
+- A change TOLVYN's catalogue makes reaches this repository at the next run.
+- A price is only as right as TOLVYN's catalogue. Report a wrong one as the next section says.
 
 ## Contributing
 

@@ -74,6 +74,7 @@ jobs:
       - name: Update model JSON files
         if: steps.fetch.outputs.skip != 'true'
         run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/update_models.py /tmp/tolvyn_models.json
 
       - name: Update index.json
