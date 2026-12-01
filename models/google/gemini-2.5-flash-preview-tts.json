@@ -8,13 +8,13 @@
   "pricing": {
     "input_per_mtok": 0.5,
     "output_per_mtok": 10.0,
-    "cached_per_mtok": 0.0,
+    "cached_per_mtok": null,
     "currency": "USD",
     "unit": "per_million_tokens"
   },
-  "pricing_updated_at": "2026-11-30",
+  "pricing_updated_at": "2026-11-11",
+  "pricing_effective_source": "row_created",
   "pricing_source": "",
   "deprecated": false,
-  "tolvyn_verified": true,
-  "last_synced": "2026-11-30T14:43:41Z"
+  "last_synced": "2026-12-01T22:04:26Z"
 }
