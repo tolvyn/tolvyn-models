@@ -12,9 +12,9 @@
     "currency": "USD",
     "unit": "per_million_tokens"
   },
-  "pricing_updated_at": "2026-10-16",
+  "pricing_updated_at": "2026-12-11",
   "pricing_effective_source": "operator_update",
   "pricing_source": "",
   "deprecated": false,
-  "last_synced": "2026-12-10T19:03:22Z"
+  "last_synced": "2026-12-11T20:17:57Z"
 }
