@@ -1,0 +1,20 @@
+{
+  "model_id": "gpt-4o-mini-transcribe-2025-03-20",
+  "provider": "openai",
+  "display_name": "GPT-4o mini Transcribe (Mar 2025)",
+  "model_family": null,
+  "modality": "audio",
+  "context_window": null,
+  "pricing": {
+    "input_per_mtok": 1.25,
+    "output_per_mtok": 5.0,
+    "cached_per_mtok": null,
+    "currency": "USD",
+    "unit": "per_million_tokens"
+  },
+  "pricing_updated_at": "2026-12-17",
+  "pricing_effective_source": "row_created",
+  "pricing_source": "",
+  "deprecated": false,
+  "last_synced": "2026-12-18T10:11:49Z"
+}
