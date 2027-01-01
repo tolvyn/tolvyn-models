@@ -6,15 +6,15 @@
   "modality": "audio",
   "context_window": null,
   "pricing": {
-    "input_per_mtok": 0.5,
-    "output_per_mtok": 6.0,
+    "input_per_mtok": 1.0,
+    "output_per_mtok": 12.0,
     "cached_per_mtok": null,
     "currency": "USD",
     "unit": "per_million_tokens"
   },
-  "pricing_updated_at": "2026-11-11",
-  "pricing_effective_source": "row_created",
+  "pricing_updated_at": "2027-01-01",
+  "pricing_effective_source": "operator_update",
   "pricing_source": "",
   "deprecated": false,
-  "last_synced": "2026-12-31T11:45:40Z"
+  "last_synced": "2027-01-01T11:59:13Z"
 }

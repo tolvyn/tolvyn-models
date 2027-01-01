@@ -6,15 +6,15 @@
   "modality": "text",
   "context_window": null,
   "pricing": {
-    "input_per_mtok": 0.75,
-    "output_per_mtok": 3.75,
-    "cached_per_mtok": 0.075,
+    "input_per_mtok": 1.5,
+    "output_per_mtok": 7.5,
+    "cached_per_mtok": 0.15,
     "currency": "USD",
     "unit": "per_million_tokens"
   },
-  "pricing_updated_at": "2026-08-14",
+  "pricing_updated_at": "2027-01-01",
   "pricing_effective_source": "operator_update",
   "pricing_source": "",
   "deprecated": false,
-  "last_synced": "2026-12-31T11:45:40Z"
+  "last_synced": "2027-01-01T11:59:13Z"
 }
